@@ -30,6 +30,20 @@ const Segera = ({ judul }) => (
   </>
 );
 
+const TEMA = `
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@400;500&display=swap");
+.ad { background: #fffcf8; font-family: Inter, sans-serif; }
+.ad .ad-samping { background: #33182a; color: #fff; }
+.ad .ad-samping h2 { color: #fff; font-family: "Playfair Display", serif; font-weight: 400; }
+.ad .ad-samping nav a { color: #fff; border-radius: 4px; }
+.ad .ad-samping nav a.aktif { background: #5c3449; color: #fff; }
+.ad .ad-samping .ad-lihat { color: #fff; }
+.ad .ad-isi { background: #fffcf8; }
+.ad .ad-isi h1, .ad .ad-isi h2, .ad .ad-isi h3 { color: #33182a; font-family: "Playfair Display", serif; font-weight: 400; }
+.ad .ad-isi button { background: #7d3b58; border-color: #7d3b58; color: #fff; border-radius: 4px; }
+.ad .ad-isi a { color: #7d3b58; }
+`;
+
 export default function Admin() {
   const { role, keluar, profil } = useAuth();
   const menuBoleh = MENU.filter((m) => m.roles.includes(role));
@@ -42,6 +56,7 @@ export default function Admin() {
 
   return (
     <div className="ad">
+      <style>{TEMA}</style>
       <aside className="ad-samping">
         <h2>Almeera</h2>
         <small>{profil?.nama} · {role}</small>

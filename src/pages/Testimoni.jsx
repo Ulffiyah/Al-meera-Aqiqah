@@ -1,117 +1,135 @@
-import { useState, useEffect, useRef } from "react";
-import { useTestimoniData } from "../lib/useTestimoniData";
-import { useGaleri } from "../lib/useGaleri";
-import { useBanner } from "../lib/useBanner";
+import { useKonten } from "../lib/useKonten";
+import { BERANDA_AWAL } from "../lib/kontenAwal";
 
-// ===== ISI TESTIMONI DI SINI =====
-const testimoni = [
-  { kutipan: "Urusan aqiqah gak usah pusing… Tinggal order aja ke Aqiqah Almeera, bereessss…. Pelayanan super OKE dan rasanya uenaaak banget.", nama: "Metri Gomet Pujiarto", jabatan: "Reseller Mutant dan Alumni Billionaire Store", foto: "orang1.jpg" },
-  { kutipan: "Pelayanan Memuaskan, Respon Cepat, Terus Semangat", nama: "Bambang Setyawan", jabatan: "Founder Syirkahpreneur", foto: "orang2.jpg" },
-  { kutipan: "Aqiqah Cilacap Daging empuk, ketika dimasak bumbunya meresap sempurna.", nama: "Kuncoro", jabatan: "G-Coach, Trainner Bussiness", foto: "orang3.jpg" },  
+// Taruh foto di public/testimoni/tamu.webp
+const FOTO = "/testimoni/tamu.webp";
+
+const harapan = [
+  ["01 / AQIQAH DI RUMAH", "Fokus pada momen bersama", "Saat persiapan hidangan lebih sederhana, keluarga punya lebih banyak waktu untuk menyambut tamu dan menemani si kecil."],
+  ["02 / AQIQAH DENGAN DEKORASI", "Ruang kecil, sudut foto yang hangat", "Backdrop sederhana dan palet warna yang serasi bisa membuat sudut rumah terasa istimewa tanpa mengganggu area tamu."],
 ];
-// =================================
 
-const fotoTestimoni = [1, 2, 3, 4, 5];
-const fotoLatar = ["/hero.jpg", "/testimoni/1.jpg", "/testimoni/2.jpg"];
+const evaluasi = [
+  ["01 / PERSIAPAN", "Kejelasan informasi", "Apakah isi paket, kebutuhan ruang, dan waktu persiapan mudah dipahami sebelum acara?"],
+  ["02 / HIDANGAN", "Pengalaman menyajikan", "Apakah kemasan, pembagian porsi, dan cara menyajikan hidangan sesuai dengan rencana?"],
+  ["03 / DEKORASI", "Kenyamanan ruang", "Apakah area foto mudah dijangkau tanpa mengganggu jalur tamu atau tempat duduk?"],
+];
+
+const panduan = [
+  ["Ceritakan konteksnya", "Sebutkan jenis layanan yang digunakan dan gambaran acara, tanpa mencantumkan informasi pribadi anak."],
+  ["Sertakan detail yang membantu", "Ceritakan bagian yang berjalan baik dan bagian yang masih bisa diperbaiki."],
+  ["Pilih informasi yang boleh dibagikan", "Jika ingin menyertakan foto atau nama keluarga, tanyakan dulu kepada orang yang akan ditampilkan."],
+];
+
+function Kartu({ data }) {
+  return (
+    <div className="ts-grid">
+      {data.map(([label, judul, isi]) => (
+        <article className="ts-kartu" key={judul}>
+          <span className="ts-label">{label}</span>
+          <h3>{judul}</h3>
+          <p>{isi}</p>
+        </article>
+      ))}
+    </div>
+  );
+}
 
 export default function Testimoni() {
-  const [aktif, setAktif] = useState(0);
-  const [awal, setAwal] = useState(null);
-  const db = useTestimoniData();
-  const adaIsi = db.filter((r) => r.isi);
-  const daftarKartu = adaIsi.length
-    ? adaIsi.map((r) => ({ kutipan: r.isi, nama: r.nama, jabatan: r.jabatan || "", foto: r.foto_url || "/orang/kosong.jpg" }))
-    : testimoni.map((x) => ({ ...x, foto: `/orang/${x.foto}` }));
-  const galeriDb = useGaleri().filter((r) => r.foto_url);
-  const galeriSrc = galeriDb.length ? galeriDb.map((r) => r.foto_url) : fotoTestimoni.map((n) => "/testimoni/" + n + ".jpg");
-  const bannerDb = useBanner().filter((r) => r.foto_url);
-  const latar = bannerDb.length ? bannerDb.map((r) => r.foto_url) : fotoLatar;
-  const total = latar.length;
-  const ke = (i) => setAktif((i + total) % total);
-
-  useEffect(() => {
-    const t = setInterval(() => setAktif((a) => (a + 1) % total), 4000);
-    return () => clearInterval(t);
-  }, [total]);
-
-  const deret = useRef(null);
-  const geserTesti = (arah) =>
-    deret.current.scrollBy({ left: arah * 280, behavior: "smooth" });
+  const c = useKonten("beranda", BERANDA_AWAL);
 
   return (
-    <main>
-            <section className="ts-wrap">
-        <div className="ts-judul">
-          <h1>Dipercaya Banyak Keluarga</h1>
-          <p>Simak pengalaman nyata pelanggan yang telah merasakan layanan aqiqah dan catering Aqiqah Almeera.</p>
+    <main className="ts">
+      <style>{css}</style>
+
+      <section className="ts-sec ts-gelap ts-atas">
+        <span className="ts-label">03 / TESTIMONI</span>
+        <h1>Pengalaman keluarga</h1>
+        <blockquote>“Saat hari aqiqah tiba, kami bisa fokus menyambut keluarga dan menikmati waktu bersama si kecil.”</blockquote>
+        <small>CONTOH TESTIMONI · ILUSTRASI</small>
+      </section>
+
+      <section className="ts-sec">
+        <span className="ts-label">ILUSTRASI · BUKAN ULASAN PELANGGAN</span>
+        <h2>Seperti apa pengalaman yang ingin kami hadirkan?</h2>
+        <Kartu data={harapan} />
+      </section>
+
+      <section className="ts-sec ts-dua">
+        <div>
+          <span className="ts-label">ILUSTRASI SITUASI · BUKAN TESTIMONI</span>
+          <h2>Saat tamu datang bergantian</h2>
+          <p>Bayangkan aqiqah di rumah dengan keluarga yang datang pada jam berbeda. Hidangan kemasan bisa disiapkan di satu area, sementara ruang utama tetap lega untuk menyambut tamu dan menemani si kecil.</p>
         </div>
-
-        <div
-          className="ts-slider"
-          onTouchStart={(e) => setAwal(e.touches[0].clientX)}
-          onTouchEnd={(e) => {
-            if (awal === null) return;
-            const selisih = e.changedTouches[0].clientX - awal;
-            if (Math.abs(selisih) > 40) ke(aktif + (selisih < 0 ? 1 : -1));
-            setAwal(null);
-          }}
-        >
-          <div className="ts-track" style={{ transform: `translateX(-${aktif * 100}%)` }}>
-            {latar.map((src) => (
-              <div key={src} className="ts-slide">
-                <img src={src} alt="Testimoni pelanggan Aqiqah Almeera" />
-              </div>
-            ))}
-          </div>
-
-          <button className="ts-panah kiri" onClick={() => ke(aktif - 1)} aria-label="Sebelumnya">‹</button>
-          <button className="ts-panah kanan" onClick={() => ke(aktif + 1)} aria-label="Berikutnya">›</button>
+        <div className="ts-foto">
+          <img src={FOTO} alt="Keluarga menyambut tamu" onError={(e) => (e.target.style.display = "none")} />
         </div>
+      </section>
 
-        <div className="ts-titik">
-          {latar.map((_, i) => (
-            <button key={i} className={i === aktif ? "on" : ""} onClick={() => ke(i)} aria-label={`Foto ${i + 1}`} />
+      <section className="ts-sec ts-krem">
+        <span className="ts-label">BAHAN EVALUASI</span>
+        <h2>Hal yang bisa diceritakan keluarga setelah acara</h2>
+        <Kartu data={evaluasi} />
+      </section>
+
+      <section className="ts-sec ts-panduan">
+        <div>
+          <span className="ts-label">PANDUAN UMPAN BALIK</span>
+          <h2>Cara membagikan pengalaman Anda</h2>
+        </div>
+        <div>
+          {panduan.map(([judul, isi], i) => (
+            <div className="ts-item" key={judul}>
+              <span className="ts-label">0{i + 1}</span>
+              <div><h3>{judul}</h3><p>{isi}</p></div>
+            </div>
           ))}
         </div>
       </section>
-      
-      <section className="apa-kata">
-        <h2>Apa Kata Mereka Tentang Kami</h2>
-        <p className="pengantar">Ratusan konsumen sudah merasakan aqiqah bersama kami, berikut ini testimoni mereka.</p>
 
-        <div className="testi-wrap">
-          <button className="panah" onClick={() => geserTesti(-1)} aria-label="Sebelumnya">‹</button>
-
-          <div className="testi-grid" ref={deret}>
-            {daftarKartu.map((t) => (
-              <article className="testi-card" key={t.nama + t.kutipan}>
-                <span className="kutip">❝</span>
-                <p className="isi">“{t.kutipan}”</p>
-                <img
-                  src={t.foto}
-                  alt={t.nama}
-                  onError={(e) => (e.target.style.display = "none")}
-                />
-                <h3>{t.nama}</h3>
-                <small>{t.jabatan}</small>
-              </article>
-            ))}
-          </div>
-
-          <button className="panah" onClick={() => geserTesti(1)} aria-label="Berikutnya">›</button>
+      <section className="ts-sec ts-gelap ts-ajakan">
+        <div>
+          <span className="ts-label">✦ ALMEERA</span>
+          <h2>Punya pengalaman bersama Almeera?</h2>
+          <p>Masukan Anda membantu kami memahami apa yang penting bagi keluarga.</p>
         </div>
+        <a className="ts-btn" href={"https://wa.me/" + c.noWA} target="_blank" rel="noreferrer">Hubungi Almeera ↗</a>
       </section>
-
-      <section className="testi-lain">
-  <h2>Testimoni Lainnya</h2>
-  <p>Berbagai testimoni dari berbagai kalangan yang sudah menjadi pelanggan kami dan sudah merasakan produk aqiqah dan catering kami..</p>
-</section>
-
-      <section className="galeri">
-  {galeriSrc.map((s, n) => (
-    <img key={n} src={s} alt={`Testimoni pelanggan ${n + 1}`} loading="lazy" />
-  ))}
-</section>
     </main>
   );
 }
+
+const css = `
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap");
+.ts { background: #fffdfa; color: #5c4a52; font-family: Inter, sans-serif; text-align: left; }
+.ts *, .ts *::before, .ts *::after { box-sizing: border-box; }
+.ts h1, .ts h2, .ts h3, .ts blockquote { font-family: "Playfair Display", serif; color: #33182a; font-weight: 400; margin: 0; }
+.ts h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.25; margin: 10px 0 24px; }
+.ts h3 { font-size: 19px; margin: 8px 0; }
+.ts p { font-size: 13px; line-height: 1.7; margin: 0; }
+.ts-sec { padding: 56px max(20px, calc((100% - 1000px) / 2)); }
+.ts-krem { background: #f8f2ea; }
+.ts-label { display: block; font-size: 10px; font-weight: 600; letter-spacing: 2px; color: #8e3a59; }
+.ts-gelap { background: #33182a; color: #e9dce2; }
+.ts .ts-gelap h1, .ts .ts-gelap h2, .ts .ts-gelap blockquote { color: #fff; }
+.ts .ts-gelap .ts-label { color: #e3a9bd; }
+.ts-atas { text-align: center; }
+.ts .ts-atas h1 { font-size: clamp(30px, 4vw, 44px); margin: 16px 0 24px; }
+.ts .ts-atas blockquote { font-style: italic; font-size: clamp(22px, 3vw, 34px); line-height: 1.5; max-width: 640px; margin: 0 auto 16px; }
+.ts-atas small { font-size: 10px; letter-spacing: 2px; }
+.ts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.ts-kartu { background: #f8f2ea; border: 1px solid #efe4da; padding: 18px; }
+.ts-krem .ts-kartu { background: #fffdfa; }
+.ts-dua { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.ts-foto { aspect-ratio: 3 / 2; background: #eaded8; border-radius: 8px 80px 8px 8px; overflow: hidden; }
+.ts-foto img { width: 100%; height: 100%; object-fit: cover; }
+.ts-panduan { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
+.ts-item { display: flex; gap: 20px; padding: 14px 0; border-top: 1px solid #e6d9d0; }
+.ts .ts-item h3 { margin: 0 0 4px; font-size: 17px; }
+.ts-ajakan { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+.ts .ts-ajakan h2 { margin: 8px 0; }
+.ts a.ts-btn { background: #fff; color: #33182a; border-radius: 4px; padding: 11px 18px; font-size: 12px; font-weight: 600; text-decoration: none; }
+@media (max-width: 760px) {
+  .ts-dua, .ts-panduan { grid-template-columns: 1fr; gap: 24px; }
+}
+`;

@@ -1,7 +1,13 @@
 export const BERANDA_AWAL = {
-  heroAtas: "Ingat! Aqiqah Cukup 1x Seumur Hidup",
-  heroJudul: "BERIKAN YANG TERBAIK UNTUK YANG TERSAYANG",
-  heroIsi: "Ayah Bunda terbaik pasti pilih lembaga aqiqah yang terpercaya, AQIQAHALMEERA.",
+  hrLabel: "AQIQAH & DEKORASI",
+  hrBaris1: "Awal kecil,",
+  hrBaris2: "syukur besar.",
+  hrIsi: "Sambut si kecil dengan aqiqah yang hangat dan bermakna. Almeera membantu menyiapkan hidangan hingga dekorasi agar Anda bisa menikmati momen bersama keluarga.",
+  hrTombol1: "Lihat paket",
+  hrTombol2: "Jelajahi dekorasi",
+  hrFoto: "/hero-beranda.jpg",
+  hrKet1: "MOMEN PERTAMA",
+  hrKet2: "01 / ALMEERA",
 
   terbaikJudul: "Aqiqah Terbaik Untuk Buah Hati",
   terbaikOranye: "Tercinta",

@@ -1,178 +1,149 @@
-import { useState } from "react";
-// ===== ISI TEKSMU DI SINI =====
-const judul = "Tentang Kami Sebagai Lembaga Penyedia Jasa Aqiqah dan Catering";
+import { Link } from "react-router-dom";
+import { useKonten } from "../lib/useKonten";
+import { BERANDA_AWAL } from "../lib/kontenAwal";
 
-const profil = [
-  "Kami adalah lembaga penyedia layanan jasa aqiqah dan catering yang memulai usaha ini pada tahun 2016. Usaha kami berawal dari peternakan sapi pada tahun 2011, lalu berlanjut ke peternakan kambing dan domba pada tahun 2015, hingga akhirnya membuka layanan jasa aqiqah dan catering pada tahun 2016. Sebagai perintis usaha aqiqah yang berasal dari dunia peternakan, kami menyadari banyak tantangan di dunia kuliner, terutama jasa aqiqah dan catering. Namun hal itu tidak menyurutkan langkah kami untuk terus melakukan perbaikan dan inovasi demi meningkatkan layanan kepada para pelanggan.",
-  "Brand awal usaha peternakan kami adalah UD Marga Jaya, yang beralamat di Dusun Sidomanis, Desa Tritih Wetan, Kecamatan Jeruklegi, Cilacap. Sebagai perusahaan peternakan yang memasok kebutuhan hewan ternak, khususnya sapi, selama beberapa tahun, Alhamdulillah kami dipercaya oleh beberapa perusahaan besar di Cilacap, seperti RSIFC (Rumah Sakit Islam Fatimah Cilacap), Holcim, PT Jembar Jaya, PT RBM, KOPAMA, KIC (Kawasan Industri Cilacap), SMP Muhammadiyah, WIKA, LAZC, serta masjid dan musala di daerah Cilacap.",
-  "Pada tahun 2015 kami mulai melirik usaha di bidang peternakan ruminansia kecil, yaitu kambing dan domba. Di tahun yang sama, salah satu yayasan sosial besar di Cilacap, yaitu Yayasan Gerak Sedekah Cilacap, mengadakan program menarik berupa wakaf kambing produktif yang bertajuk Amazing Wakaf Kampung Domba GSC. Alhamdulillah, UD Marga Jaya dipercaya mengelola program wakaf ini selama beberapa tahun.",
+// Taruh foto di folder public/tentang/
+const FOTO_SAJIAN = "/tentang/sajian.webp";
+const FOTO_MENATA = "/tentang/menata.webp";
+
+const langkah = [
+  ["LANGKAH 01", "Ceritakan kebutuhan", "Bagikan tanggal, lokasi, jumlah tamu, dan suasana yang Anda inginkan."],
+  ["LANGKAH 02", "Pilih sajian dan tema", "Bandingkan pilihan paket, lalu tentukan apakah Anda juga membutuhkan dekorasi."],
+  ["LANGKAH 03", "Konfirmasi detail", "Sepakati cakupan layanan dan jadwal agar keluarga dapat bersiap dengan tenang."],
 ];
 
-const pengantarAsosiasi = "Aqiqah Almeera tergabung dalam berbagai asosiasi atau organisasi agar terus berinovasi dan meningkatkan keterampilan demi masa depan yang lebih baik. Asosiasi tersebut di antaranya:";
-
-// logo: nama file di folder public/asosiasi
-const asosiasi = [
-  { nama: "HPDKI (Himpunan Peternak Domba Kambing Indonesia)", logo: "logo-hpdki-png.webp", isi: "Alhamdulillah, sejak meniti usaha di bidang peternakan ruminansia kecil ini, kami sudah tergabung di asosiasi peternak Himpunan Peternak Domba Kambing Indonesia (HPDKI). Asosiasi ini adalah satu-satunya asosiasi yang diakui secara resmi oleh pemerintah. Bukan berarti asosiasi lainnya tidak diakui, namun diperlukan satu asosiasi sebagai penyambung lidah atau penyambung informasi antara pemerintah dengan masyarakat. Karena itu dipilihlah HPDKI sebagai pusat informasi yang bisa diakses secara umum dan sebagai mitra pemerintah, yang nantinya digunakan untuk kolaborasi resmi dan legal antara pemerintah dan masyarakat luas. Asosiasi-asosiasi lain yang bergerak di bidang yang sama, yaitu peternakan ruminansia kecil khususnya domba dan kambing, secara organisasi menginduk ke HPDKI." },
-  { nama: "ASPAQIN (Asosiasi Pengusaha Aqiqah Indonesia)", logo: "logo-aspaqin-aqiqahcilacap.com_.webp", isi: "ASPAQIN adalah induk organisasi aqiqah di Indonesia yang sejak beberapa tahun lalu rutin mengadakan silaturahmi nasional di berbagai kota, seperti Malang, Yogyakarta, Bandung, dan Tangerang pada tahun 2021. Dengan tajuk “Bersinergi Memberi Kontribusi untuk Negeri”, ASPAQIN terus berupaya menguatkan sesama anggotanya melalui event peningkatan keterampilan dan networking di berbagai daerah, yang struktur kepengurusannya sudah terbentuk mulai dari DPP, DPW, hingga DPD. Setiap anggota menyadari bahwa dengan terus belajar, berbagi, dan bersinergi, mereka mampu mendobrak perekonomian, di mana UMKM adalah salah satu bidang usaha yang “tahan banting” dan menjadi sokoguru perekonomian di Indonesia. Alhamdulillah, kami sudah tergabung dalam asosiasi ini dengan nomor registrasi 05-19-0047 dan menjadi salah satu pengurus di wilayah Jawa Tengah." },
-  { nama: "JULEHA (Juru Sembelih Halal)", logo: "logo-juleha-aqiqah-almeera.webp", isi: "Kami juga tergabung dalam asosiasi lain yang berhubungan dengan aqiqah, yaitu JULEHA (Juru Sembelih Halal). Sebagai usaha yang berhubungan dengan hewan dan penyembelihan, sudah tentu hasil sembelihan yang halal dan thayyib adalah hal yang wajib kami penuhi sebelum daging diolah menjadi berbagai macam masakan paket aqiqah. Kami juga memiliki sertifikat uji kompetensi standar BNSP (Badan Nasional Sertifikasi Profesi) yang membahas tata cara perlakuan hewan yang baik sebelum disembelih, standar peralatan penyembelihan, serta tata cara penyembelihan sesuai syariat Islam. Dengan begitu, pelanggan Aqiqah Almeera dapat merasa aman, nyaman, dan tenang karena masakan berasal dari daging hasil sembelihan yang sudah melalui tahapan dan proses yang baik, serta tentunya halal, sebelum dikonsumsi." },
-];
-// ==============================
-
-// ===== BAGIAN TAMBAHAN (ubah sesuai kebutuhan) =====
-const visi = "Menjadi lembaga penyedia layanan aqiqah dan catering yang amanah, halal, dan dipercaya keluarga muslim di Cilacap dan sekitarnya.";
-
-const misi = [
-  "Menyediakan hewan aqiqah yang sehat, layak sembelih, dan sesuai ketentuan syariat.",
-  "Menjamin proses penyembelihan yang halal dan thayyib oleh juru sembelih bersertifikat.",
-  "Mengolah masakan aqiqah dengan rasa terbaik, higienis, dan dikemas rapi.",
-  "Memberikan pelayanan yang ramah, transparan, dan tepat waktu sampai ke rumah pelanggan.",
-  "Terus belajar dan berinovasi bersama asosiasi demi meningkatkan kualitas layanan.",
+const prinsip = [
+  ["01 / PRIORITAS", "Utamakan yang diperlukan", "Mulai dari kebutuhan utama, lalu pertimbangkan tambahan seperti backdrop atau area foto."],
+  ["02 / KOMUNIKASI", "Sepakati rinciannya", "Jumlah tamu, lokasi, dan waktu acara menjadi dasar untuk membahas cakupan layanan."],
+  ["03 / SUASANA", "Buat tamu merasa nyaman", "Penataan bisa sederhana selama ruang tetap nyaman untuk menyambut tamu dan menikmati hidangan."],
 ];
 
-const keunggulanKami = [
-  ["Dijamin Halal", "Disembelih sesuai syariat oleh juru sembelih bersertifikat."],
-  ["Hewan Sehat", "Berasal dari peternakan sendiri dan dipilih sesuai ketentuan aqiqah."],
-  ["Sesuai Syariat", "Jumlah dan kondisi hewan disesuaikan dengan ketentuan aqiqah."],
-  ["Antar Sampai Rumah", "Pesanan diantar ke lokasi Ayah Bunda di wilayah layanan kami."],
-  ["Ada Dokumentasi", "Tersedia dokumentasi foto dan video proses aqiqah."],
-  ["Terdaftar Resmi", "Tergabung dalam HPDKI, ASPAQIN, dan JULEHA."],
+const lingkup = [
+  ["Hidangan untuk acara", "Bandingkan isi paket sesuai jumlah tamu, pilihan menu, dan cara membagikan makanan."],
+  ["Dekorasi untuk ruang yang Anda punya", "Sesuaikan warna, backdrop, dan area foto dengan ukuran serta cahaya ruangan."],
+  ["Rencana hari acara", "Bahas urutan persiapan, waktu penataan, dan hal yang akan diatur oleh keluarga."],
 ];
 
-const alamat = "Dusun Sidomanis, Desa Tritih Wetan, Kecamatan Jeruklegi, Cilacap";
-const jamBuka = [
-  ["Senin - Sabtu", "07.00 - 21.00 WIB"],
-  ["Minggu", "Tutup"],
-];
+const sembunyikan = (e) => (e.target.style.display = "none");
 
-// Foto simpan di public/proses/
-const fotoProses = [
-  { nama: "Kandang", foto: "kandang.jpg", emoji: "🐐" },
-  { nama: "Penyembelihan", foto: "sembelih.jpg", emoji: "🔪" },
-  { nama: "Dapur", foto: "dapur.jpg", emoji: "🍳" },
-];
-
-const linkWA =
-  "https://wa.me/6282121240025?text=" +
-  encodeURIComponent("Assalamu'alaikum, saya ingin bertanya tentang paket aqiqah Almeera.");
-
-function FotoProses({ src, alt, emoji }) {
-  const [gagal, setGagal] = useState(false);
+function Kartu({ data }) {
   return (
-    <div className="tk-foto">
-      {gagal ? <span>{emoji}</span> : <img src={src} alt={alt} onError={() => setGagal(true)} />}
+    <div className="tk-tiga">
+      {data.map(([label, judul, isi]) => (
+        <article className="tk-kartu" key={judul}>
+          <span className="tk-label">{label}</span>
+          <h3>{judul}</h3>
+          <p>{isi}</p>
+        </article>
+      ))}
     </div>
   );
 }
-// ==============================
 
 export default function TentangKami() {
+  const c = useKonten("beranda", BERANDA_AWAL);
+
   return (
-    <main className="halaman-tentang">
-      <h1 className="judul-besar">{judul}</h1>
+    <main className="tk">
+      <style>{css}</style>
 
-      <section className="profil">
-        <img src="/Logo-Aqiqah-Almeera.png" alt="Logo Almeera" className="logo-samping" />
+      <section className="tk-sec tk-dua">
+        <div className="tk-foto kiri">
+          <img src={FOTO_SAJIAN} alt="Sajian aqiqah Almeera" onError={sembunyikan} />
+        </div>
         <div>
-          {profil.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
+          <span className="tk-label">01 / TENTANG KAMI</span>
+          <h1>Persiapan lebih ringan, momen lebih dekat.</h1>
+          <p>Kami percaya keluarga seharusnya punya lebih banyak waktu untuk menikmati hari istimewa ini. Almeera membantu Anda memilih paket, menyiapkan sajian, dan menata ruang untuk menyambut orang-orang terdekat.</p>
+          <div className="tk-poin">
+            <span>✦ Sajian aqiqah</span>
+            <span>✦ Dekorasi tematik</span>
+            <span>✦ Konsultasi acara</span>
+          </div>
         </div>
       </section>
 
-      <section className="asosiasi">
-        <h2>ASOSIASI</h2>
-        <p>{pengantarAsosiasi}</p>
+      <section className="tk-sec krem">
+        <span className="tk-label">CARA KERJA</span>
+        <h2>Dari rencana hingga hari acara</h2>
+        <Kartu data={langkah} />
+      </section>
 
-        {asosiasi.map((a, i) => (
-          <article className="item-asosiasi" key={a.nama}>
-            <h3>{i + 1}. {a.nama}</h3>
-            <div className="baris">
-              <img
-                src={`/asosiasi/${a.logo}`}
-                alt={`Logo ${a.nama}`}
-                className="logo-samping"
-                onError={(e) => (e.target.style.display = "none")}
-              />
-              <p>{a.isi}</p>
+      <section className="tk-sec tk-dua">
+        <div>
+          <span className="tk-label">YANG KAMI UTAMAKAN</span>
+          <h2>Bantu menyiapkan, beri ruang untuk menikmati</h2>
+          <p>Almeera membantu keluarga membahas dua kebutuhan yang sering berjalan bersamaan: sajian dan penataan ruang. Dengan rencana yang jelas, keluarga bisa memutuskan apa yang perlu disiapkan dan apa yang bisa tetap sederhana.</p>
+        </div>
+        <div className="tk-foto kanan">
+          <img src={FOTO_MENATA} alt="Menata bunga di meja acara" onError={sembunyikan} />
+        </div>
+      </section>
+
+      <section className="tk-sec krem">
+        <span className="tk-label">PRINSIP ALMEERA</span>
+        <h2>Persiapan yang mengikuti kebutuhan keluarga</h2>
+        <Kartu data={prinsip} />
+      </section>
+
+      <section className="tk-sec tk-lingkup">
+        <div>
+          <span className="tk-label">RUANG LINGKUP</span>
+          <h2>Yang bisa dibahas bersama Almeera</h2>
+        </div>
+        <div>
+          {lingkup.map(([judul, isi], i) => (
+            <div className="tk-item" key={judul}>
+              <span className="tk-label">0{i + 1}</span>
+              <div><h3>{judul}</h3><p>{isi}</p></div>
             </div>
-          </article>
-        ))}
-      </section>
-
-      {/* Visi & Misi */}
-      <section className="tk-bagian">
-        <h2 className="tk-judul">VISI &amp; MISI</h2>
-        <div className="tk-visimisi">
-          <div className="tk-visi">
-            <h3>Visi</h3>
-            <p>{visi}</p>
-          </div>
-          <div className="tk-misi">
-            <h3>Misi</h3>
-            <ul>
-              {misi.map((m) => (
-                <li key={m}><span>✓</span>{m}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Kenapa memilih kami */}
-      <section className="tk-bagian">
-        <h2 className="tk-judul">KENAPA MEMILIH KAMI?</h2>
-        <div className="tk-grid">
-          {keunggulanKami.map(([j, i]) => (
-            <article className="tk-kartu" key={j}>
-              <span className="tk-centang">✓</span>
-              <h3>{j}</h3>
-              <p>{i}</p>
-            </article>
           ))}
         </div>
       </section>
 
-      {/* Foto proses */}
-      <section className="tk-bagian">
-        <h2 className="tk-judul">PROSES KAMI</h2>
-        <div className="tk-grid">
-          {fotoProses.map((f) => (
-            <figure className="tk-figure" key={f.nama}>
-              <FotoProses src={`/proses/${f.foto}`} alt={f.nama} emoji={f.emoji} />
-              <figcaption>{f.nama}</figcaption>
-            </figure>
-          ))}
+      <section className="tk-sec tk-ajakan">
+        <div>
+          <span className="tk-label">✦ ALMEERA</span>
+          <h2>Kenali pilihan untuk acara Anda</h2>
+          <p>Lihat apa yang tersedia sebelum menentukan kebutuhan tambahan.</p>
         </div>
-      </section>
-
-      {/* Lokasi & jam */}
-      <section className="tk-bagian">
-        <h2 className="tk-judul">LOKASI &amp; JAM OPERASIONAL</h2>
-        <div className="tk-lokasi">
-          <div className="tk-info">
-            <h3>Alamat</h3>
-            <p>{alamat}</p>
-            <h3>Jam Operasional</h3>
-            <ul>
-              {jamBuka.map(([hari, jam]) => (
-                <li key={hari}><strong>{hari}</strong><span>{jam}</span></li>
-              ))}
-            </ul>
-          </div>
-          <iframe
-            title="Lokasi Aqiqah Almeera"
-            src="https://www.google.com/maps?q=-7.6998756,109.0210682&z=16&output=embed"
-            loading="lazy"
-          />
-        </div>
-      </section>
-
-      {/* Ajakan WhatsApp */}
-      <section className="tk-cta">
-        <h2>Siap Aqiqah Bersama Kami?</h2>
-        <p>Konsultasikan kebutuhan aqiqah buah hati Anda, kami siap membantu.</p>
-        <a href={linkWA} target="_blank" rel="noreferrer">💬 Chat WhatsApp</a>
+        <Link className="tk-btn" to="/packages">{c.hrTombol1} aqiqah ↗</Link>
       </section>
     </main>
   );
 }
+
+const css = `
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@400;500&display=swap");
+.tk { background: #fffdfa; color: #5c4a52; font-family: Inter, sans-serif; text-align: left; }
+.tk *, .tk *::before, .tk *::after { box-sizing: border-box; }
+.tk h1, .tk h2, .tk h3 { font-family: "Playfair Display", serif; color: #33182a; font-weight: 400; margin: 0; }
+.tk h1 { font-size: clamp(32px, 4vw, 46px); line-height: 1.25; margin: 14px 0 18px; }
+.tk h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.25; margin: 10px 0 24px; }
+.tk h3 { font-size: 19px; margin: 12px 0 8px; }
+.tk p { font-size: 14px; line-height: 1.7; margin: 0; }
+.tk-sec { padding: 56px max(20px, calc((100% - 1000px) / 2)); }
+.tk-sec.krem { background: #f8f2ea; }
+.tk-label { display: block; font-size: 10px; font-weight: 600; letter-spacing: 2px; color: #8e3a59; }
+.tk-dua { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.tk-foto { aspect-ratio: 3 / 2; background: #eaded8; overflow: hidden; border-radius: 8px; }
+.tk-foto.kiri { border-top-left-radius: 80px; }
+.tk-foto.kanan { border-top-right-radius: 80px; }
+.tk-foto img { width: 100%; height: 100%; object-fit: cover; }
+.tk-poin { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; padding-top: 14px; border-top: 1px solid #e6d9d0; font-size: 12px; color: #8e3a59; }
+.tk-tiga { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tk-kartu { background: #fffdfa; border: 1px solid #efe4da; padding: 18px; }
+.tk .tk-kartu p { font-size: 12px; }
+.tk-lingkup { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
+.tk-item { display: flex; gap: 20px; padding: 14px 0; border-top: 1px solid #e6d9d0; }
+.tk .tk-item h3 { margin: 0 0 4px; font-size: 17px; }
+.tk .tk-item p { font-size: 12px; }
+.tk-ajakan { background: #33182a; color: #e9dce2; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+.tk .tk-ajakan h2 { color: #fff; margin: 8px 0; }
+.tk .tk-ajakan p { font-size: 12px; }
+.tk .tk-ajakan .tk-label { color: #e3a9bd; }
+.tk a.tk-btn { background: #fff; color: #33182a; border-radius: 4px; padding: 11px 18px; font-size: 12px; font-weight: 600; text-decoration: none; }
+@media (max-width: 760px) {
+  .tk-dua, .tk-tiga, .tk-lingkup { grid-template-columns: 1fr; gap: 24px; }
+}
+`;
