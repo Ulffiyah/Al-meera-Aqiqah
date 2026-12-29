@@ -1,3 +1,4 @@
+import TestimoniBeranda from "../components/TestimoniBeranda";
 import { Link } from "react-router-dom";
 import { useKonten } from "../lib/useKonten";
 import { BERANDA_AWAL } from "../lib/kontenAwal";
@@ -44,7 +45,7 @@ export default function Beranda() {
           </div>
         </div>
         <figure>
-          <div className="bd-lengkung"><img src={c.hrFoto} alt="Bayi dalam dekapan ibu" onError={sembunyikan} /></div>
+        <div className="bd-lengkung"><img key={c.hrFoto} src={c.hrFoto} alt="Bayi dalam dekapan ibu" onError={sembunyikan} /></div>
           <figcaption><span>{c.hrKet1}</span><span>{c.hrKet2}</span></figcaption>
         </figure>
       </section>
@@ -69,7 +70,7 @@ export default function Beranda() {
       </section>
 
       <section className="bd-sec bd-dua">
-        <div className="bd-dekor"><img src={FOTO_DEKOR} alt="Dekorasi aqiqah bernuansa merah muda" onError={sembunyikan} /></div>
+        <div className="bd-dekor"><img key={c.dekorFoto || FOTO_DEKOR} src={c.dekorFoto || FOTO_DEKOR} alt="Dekorasi aqiqah bernuansa merah muda" onError={sembunyikan} /></div>
         <div>
           <span className="bd-label">INSPIRASI ACARA</span>
           <h2>Syukuran yang terasa seperti rumah</h2>
@@ -107,6 +108,16 @@ export default function Beranda() {
         </div>
       </section>
 
+      {(c.tambahan || []).map((b) => (
+  <section className={"bd-sec" + (b.foto ? " bd-dua" : "")} key={b.id}>
+    {b.foto && <div className="bd-dekor"><img src={b.foto} alt={b.judul} /></div>}
+    <div>
+      <h2>{b.judul}</h2>
+      <p style={{ whiteSpace: "pre-line" }}>{b.isi}</p>
+    </div>
+  </section>
+))}
+
       <section className="bd-sec bd-ajakan">
         <div>
           <span className="bd-label">✦ ALMEERA</span>
@@ -115,6 +126,8 @@ export default function Beranda() {
         </div>
         <a className="bd-btn terang" href={wa} target="_blank" rel="noreferrer">Konsultasi acara ↗</a>
       </section>
+
+      <TestimoniBeranda />
     </main>
   );
 }

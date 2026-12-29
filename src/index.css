@@ -1094,3 +1094,12 @@ a.ad-kartu:hover { transform: translateY(-4px); }
   position: relative;
   z-index: 1;
 }
+
+/* lebar-penuh: halaman baru tidak ikut batas lebar section lama */
+main.bd > section, main.tk > section, main.ts > section, main.pk > section,
+main.dk > section, main.bg > section, main.kt > section {
+  max-width: none !important;
+  width: 100%;
+  margin: 0 !important;
+  box-sizing: border-box;
+}

@@ -1,3 +1,4 @@
+import { supabase } from "../lib/supabase";
 import { useState } from "react";
 import { useKonten } from "../lib/useKonten";
 import { BERANDA_AWAL } from "../lib/kontenAwal";
@@ -45,6 +46,7 @@ export default function Kontak() {
   const kirim = (e) => {
     e.preventDefault();
     const pesan = `Halo Almeera, saya ${data.nama}.\nNomor WhatsApp: ${data.nomor}\nRencana acara: ${data.rencana}`;
+    supabase.from("konsultasi").insert(data).then(({ error }) => error && console.error(error.message));
     window.open(`https://wa.me/${c.noWA}?text=${encodeURIComponent(pesan)}`, "_blank", "noopener");
   };
 
@@ -55,8 +57,8 @@ export default function Kontak() {
       <section className="kt-sec kt-gelap kt-dua">
         <div>
           <span className="kt-label">06 / KONTAK</span>
-          <h1>Yuk, rencanakan aqiqah si kecil.</h1>
-          <p>Ceritakan tanggal dan kebutuhan acara Anda. Tim Almeera akan membantu Anda memilih paket dan dekorasi yang sesuai.</p>
+          <h1>{c.ktJudul || "Yuk, rencanakan aqiqah si kecil."}</h1>
+          <p>{c.ktIsi || "Ceritakan tanggal dan kebutuhan acara Anda. Tim Almeera akan membantu Anda memilih paket dan dekorasi yang sesuai."}</p>
         </div>
         <form id="formulir" onSubmit={kirim}>
           <div className="kt-baris">
@@ -82,7 +84,7 @@ export default function Kontak() {
 
       <section className="kt-sec kt-dua">
         <div className="kt-foto">
-          <img src={FOTO} alt="Mencatat rencana acara" onError={(e) => (e.target.style.display = "none")} />
+          <img key={c.ktFoto || FOTO} src={c.ktFoto || FOTO} alt="Mencatat rencana acara" onError={(e) => (e.target.style.display = "none")} />
         </div>
         <div>
           <span className="kt-label">CONTOH PESAN · ILUSTRASI</span>
@@ -111,6 +113,14 @@ export default function Kontak() {
           ))}
         </div>
       </section>
+
+      {(c.kontakTambahan || []).map((b) => (
+        <section className="kt-sec" key={b.id}>
+          <h2>{b.judul}</h2>
+          <p style={{ whiteSpace: "pre-line" }}>{b.isi}</p>
+          {b.foto && <img src={b.foto} alt={b.judul} style={{ maxWidth: "100%", marginTop: 16 }} />}
+        </section>
+      ))}
 
       <section className="kt-sec kt-gelap kt-ajakan">
         <div>

@@ -49,12 +49,12 @@ export default function TentangKami() {
 
       <section className="tk-sec tk-dua">
         <div className="tk-foto kiri">
-          <img src={FOTO_SAJIAN} alt="Sajian aqiqah Almeera" onError={sembunyikan} />
-        </div>
+  <img key={c.tentangFoto1} src={c.tentangFoto1 || FOTO_SAJIAN} alt="Sajian aqiqah Almeera" onError={sembunyikan} />
+</div>
         <div>
           <span className="tk-label">01 / TENTANG KAMI</span>
-          <h1>Persiapan lebih ringan, momen lebih dekat.</h1>
-          <p>Kami percaya keluarga seharusnya punya lebih banyak waktu untuk menikmati hari istimewa ini. Almeera membantu Anda memilih paket, menyiapkan sajian, dan menata ruang untuk menyambut orang-orang terdekat.</p>
+          <h1>{c.tentangJudul || "Persiapan lebih ringan, momen lebih dekat."}</h1>
+          <p>{c.tentangIsi || "Kami percaya keluarga seharusnya punya lebih banyak waktu untuk menikmati hari istimewa ini. Almeera membantu Anda memilih paket, menyiapkan sajian, dan menata ruang untuk menyambut orang-orang terdekat."}</p>
           <div className="tk-poin">
             <span>✦ Sajian aqiqah</span>
             <span>✦ Dekorasi tematik</span>
@@ -76,8 +76,8 @@ export default function TentangKami() {
           <p>Almeera membantu keluarga membahas dua kebutuhan yang sering berjalan bersamaan: sajian dan penataan ruang. Dengan rencana yang jelas, keluarga bisa memutuskan apa yang perlu disiapkan dan apa yang bisa tetap sederhana.</p>
         </div>
         <div className="tk-foto kanan">
-          <img src={FOTO_MENATA} alt="Menata bunga di meja acara" onError={sembunyikan} />
-        </div>
+  <img key={c.tentangFoto2} src={c.tentangFoto2 || FOTO_MENATA} alt="Menata bunga di meja acara" onError={sembunyikan} />
+</div>
       </section>
 
       <section className="tk-sec krem">
@@ -100,6 +100,16 @@ export default function TentangKami() {
           ))}
         </div>
       </section>
+
+      {(c.tentangTambahan || []).map((b) => (
+        <section className={"tk-sec" + (b.foto ? " tk-dua" : "")} key={b.id}>
+          {b.foto && <div className="tk-foto kiri"><img src={b.foto} alt={b.judul} /></div>}
+          <div>
+            <h2>{b.judul}</h2>
+            <p style={{ whiteSpace: "pre-line" }}>{b.isi}</p>
+          </div>
+        </section>
+      ))}
 
       <section className="tk-sec tk-ajakan">
         <div>
