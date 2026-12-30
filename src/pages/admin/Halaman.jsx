@@ -14,7 +14,7 @@ const HALAMAN = [
       ["hrBaris2", "Judul baris 2 (miring)"], ["hrIsi", "Paragraf pembuka"],
       ["hrTombol1", "Tombol 1"], ["hrTombol2", "Tombol 2"],
       ["hrKet1", "Keterangan foto kiri"], ["hrKet2", "Keterangan foto kanan"],
-      ["inspirasiJudul", "Judul Inspirasi Acara"], ["noWA", "Nomor WhatsApp (628...)"],
+      ["inspirasiJudul", "Judul Inspirasi Acara"], ["noWA", "Nomor WhatsApp (628...)"], ["sosInstagram", "Footer: link Instagram"], ["sosTikTok", "Footer: link TikTok"], ["sosFacebook", "Footer: link Facebook"], ["sosYouTube", "Footer: link YouTube"], ["ftAlamatIsi", "Footer: alamat"], ["ftTampilWA", "Footer: tulisan nomor WA"], ["ftTelepon", "Footer: telepon"], ["ftEmail", "Footer: email"], ["ftJamIsi", "Footer: jam operasional"], ["ftLibur", "Footer: hari libur"],
     ],
     foto: [["hrFoto", "Foto utama (paling atas)"], ["dekorFoto", "Foto Inspirasi Acara"]],
   },
@@ -37,7 +37,7 @@ const HALAMAN = [
     foto: [["pkFoto", "Foto hidangan"]],
   },
   {
-    id: "dekorasi", nama: "Dekorasi Aqiqah", alamat: "/dekorasi", kunci: "temaDaftar",
+    id: "dekorasi", nama: "Dekorasi Aqiqah", alamat: "/dekorasi-aqiqah", kunci: "temaDaftar",
     teks: [["dkJudul", "Judul halaman"], ["dkIsi", "Paragraf pembuka"], ["dkDetailJudul", "Judul detail"], ["dkDetailIsi", "Teks detail"]],
     foto: [["dkDetailFoto", "Foto detail"]],
   },
@@ -120,20 +120,28 @@ export default function Halaman() {
       <h1>{h.nama}</h1>
       {pesan && <b>{pesan}</b>}
 
-      <section>
-        <h2>Teks</h2>
-        <small>Kalau dikosongkan di Tentang Kami, teks asli yang tampil.</small>
-        {h.teks.map(([k, label]) => (
-          <label key={k}>
-            {label}
-            {k.endsWith("Isi") ? (
-              <textarea rows="4" value={data[k] || ""} onChange={(e) => ubah(k, e.target.value)} />
-            ) : (
-              <input value={data[k] || ""} onChange={(e) => ubah(k, e.target.value)} />
-            )}
-          </label>
-        ))}
-      </section>
+      {[
+        ["Isi halaman", (k) => !/^(ft|sos|noWA)/.test(k)],
+        ["Kontak & footer", (k) => /^(ft|noWA)/.test(k)],
+        ["Media sosial", (k) => /^sos/.test(k)],
+      ].map(([judul, cocok]) => {
+        const isi = h.teks.filter(([k]) => cocok(k));
+        return isi.length > 0 && (
+          <section key={judul} className="hl-teks">
+            <h2>{judul}</h2>
+            {isi.map(([k, label]) => (
+              <label key={k} className={k.endsWith("Isi") ? "lebar" : ""}>
+                {label.replace("Footer: ", "")}
+                {k.endsWith("Isi") ? (
+                  <textarea rows="4" value={data[k] || ""} onChange={(e) => ubah(k, e.target.value)} />
+                ) : (
+                  <input value={data[k] || ""} placeholder="Belum diisi" onChange={(e) => ubah(k, e.target.value)} />
+                )}
+              </label>
+            ))}
+          </section>
+        );
+      })}
 
       <section>
         <h2>Foto</h2>
@@ -146,13 +154,23 @@ export default function Halaman() {
 }
 
 const css = `
-.hl { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; font-size: 14px; }
-.hl h1, .hl h2 { margin: 0; }
-.hl section { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px; background: #fff; border: 1px solid #eadfd8; border-radius: 16px; }
-.hl label, .hl-bagian { display: flex; flex-direction: column; gap: 6px; width: 100%; margin: 0; font-weight: 600; }
-.hl input, .hl textarea { box-sizing: border-box; width: 100%; padding: 11px; font: inherit; border: 1px solid #e6d9d0; border-radius: 8px; }
-.hl label img, .hl-thumb img { width: 160px; height: 110px; object-fit: cover; border-radius: 8px; }
+.hl { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; font-size: 14px; color: #5c4a52; }
+.hl * { box-sizing: border-box; }
+.hl h1 { margin: 0; font-size: 34px; }
+.hl h2 { margin: 0; font-size: 21px; }
+.hl > .hl-aksi:first-of-type { position: sticky; top: 0; z-index: 5; justify-content: space-between; padding: 12px 0; background: #fffcf8; border-bottom: 1px solid #eadfd8; }
+.hl > b { padding: 12px 16px; border-radius: 10px; background: #f1dfe7; color: #7d3b58; }
+.hl section { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 28px; background: #fff; border: 1px solid #eadfd8; border-radius: 18px; box-shadow: 0 4px 16px rgba(51, 24, 42, 0.05); }
+.hl section h2 { width: 100%; padding-bottom: 14px; border-bottom: 1px solid #f1e8e2; }
+.hl section.hl-teks { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.hl-teks h2, .hl-teks .lebar { grid-column: 1 / -1; }
+.hl label, .hl-bagian { display: flex; flex-direction: column; gap: 7px; width: 100%; margin: 0; font-size: 12px; font-weight: 600; color: #33182a; }
+.hl input, .hl textarea { width: 100%; min-width: 0; margin: 0; padding: 12px 14px; font: inherit; font-size: 14px; font-weight: 400; color: #33182a; background: #fffcf8; border: 1px solid #e6d9d0; border-radius: 10px; resize: vertical; }
+.hl input:focus, .hl textarea:focus { outline: 2px solid #c095a9; border-color: transparent; }
+.hl input[type="file"] { border-style: dashed; }
+.hl label img { width: 200px; height: 130px; object-fit: cover; border-radius: 10px; }
 .hl-thumb, .hl-aksi { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.ad .ad-isi .hl button { padding: 10px 20px; border: 1px solid #7d3b58; border-radius: 8px; background: #7d3b58; color: #fff; font-weight: 600; cursor: pointer; }
-.ad .ad-isi .hl button.garis { background: #fff; color: #7d3b58; }
+.ad .ad-isi .hl button { margin: 0; padding: 11px 24px; border: 1px solid #7d3b58; border-radius: 10px; background: #7d3b58; color: #fff; font-weight: 600; cursor: pointer; }
+.ad .ad-isi .hl button.garis { background: #fff; color: #7d3b58; border-color: #e6d9d0; }
+@media (max-width: 700px) { .hl section.hl-teks { grid-template-columns: 1fr; } }
 `;

@@ -1,3 +1,4 @@
+import TambahPengguna from "./admin/TambahPengguna";
 import Konsultasi from "./admin/Konsultasi";
 import { NavLink, Routes, Route, Navigate, Link } from "react-router-dom";
 import { useEffect } from "react";
@@ -117,7 +118,7 @@ export default function Admin() {
           {boleh("review") && <Route path="review" element={<Review />} />}
           {boleh("pengaturan") && <Route path="pengaturan" element={<Pengaturan />} />}
           {boleh("blog") && <Route path="blog" element={<Blog />} />}
-          {boleh("pengguna") && <Route path="pengguna" element={<Pengguna />} />}
+          {boleh("pengguna") && <Route path="pengguna" element={<><TambahPengguna /><Pengguna /></>} />}
           {boleh("halaman") && <Route path="halaman" element={<Halaman />} />}
 
           {boleh("layanan") && (

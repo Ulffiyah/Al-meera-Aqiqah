@@ -8,7 +8,7 @@ const FOTO_DEKOR = "/beranda/dekorasi.webp";
 
 const layanan = [
   ["01 / HIDANGAN", "Paket aqiqah", "Bandingkan pilihan sajian untuk syukuran kecil hingga jamuan keluarga.", "Lihat paket", "/packages"],
-  ["02 / SUASANA", "Dekorasi aqiqah", "Temukan tema dan palet warna untuk menyambut si kecil.", "Lihat tema", "/dekorasi"],
+  ["02 / SUASANA", "Dekorasi aqiqah", "Temukan tema dan palet warna untuk menyambut si kecil.", "Lihat tema", "/dekorasi-aqiqah"],
   ["03 / PERSIAPAN", "Konsultasi acara", "Ceritakan rencana Anda, mulai dari tanggal hingga jumlah tamu.", "Hubungi Almeera", null],
 ];
 
@@ -41,7 +41,7 @@ export default function Beranda() {
           <p>{c.hrIsi}</p>
           <div className="bd-baris">
             <Link className="bd-btn" to="/packages">{c.hrTombol1} ↗</Link>
-            <Link className="bd-btn garis" to="/dekorasi">{c.hrTombol2}</Link>
+            <Link className="bd-btn garis" to="/dekorasi-aqiqah">{c.hrTombol2}</Link>
           </div>
         </div>
         <figure>
@@ -75,7 +75,7 @@ export default function Beranda() {
           <span className="bd-label">INSPIRASI ACARA</span>
           <h2>Syukuran yang terasa seperti rumah</h2>
           <p>Anda tidak harus menyiapkan perayaan besar. Mulailah dari sajian untuk orang-orang terdekat, sudut foto yang hangat, dan waktu yang cukup untuk menikmati kebersamaan.</p>
-          <Link className="bd-btn" to="/dekorasi">Lihat inspirasi dekorasi ↗</Link>
+          <Link className="bd-btn" to="/dekorasi-aqiqah">Lihat inspirasi dekorasi ↗</Link>
         </div>
       </section>
 
